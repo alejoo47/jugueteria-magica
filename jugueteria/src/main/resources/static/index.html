@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Control - Juguetería Mágica</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-primary mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="#">🧸 Juguetería Mágica - <span id="nombreDisplay">Admin</span></a>
+        <button class="btn btn-light btn-sm" onclick="location.href='login.html'">Cerrar Sesión</button>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card p-4 mb-4 shadow-sm border-start border-success border-4">
+                <h5 class="mb-3 text-success"><i class="fas fa-plus-circle"></i> Registrar Juguete</h5>
+                <form id="formJuguete">
+                    <div class="mb-2"><input type="text" name="nombre" class="form-control" placeholder="Nombre del juguete" required></div>
+                    <div class="mb-2"><input type="number" name="precio" step="0.01" class="form-control" placeholder="Precio ($)" required></div>
+                    <div class="mb-2"><input type="number" name="existencias" class="form-control" placeholder="Stock disponible" required></div>
+                    
+                    <div class="mb-2">
+                        <label class="small text-muted">Seleccionar Categoría:</label>
+                        <select name="id_categoria" id="selectCategorias" class="form-select" required>
+                            <option value="">Cargando categorías...</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success w-100">Guardar Producto</button>
+                </form>
+            </div>
+
+            <div class="card p-4 mb-4 shadow-sm border-start border-primary border-4">
+    <h5 class="mb-3 text-primary"><i class="fas fa-shopping-cart"></i> Nueva Venta</h5>
+    <form id="formVenta">
+        <div class="mb-2">
+            <select id="ventaProducto" class="form-select" required onchange="calcularResumenVenta()">
+                </select>
+        </div>
+        <div class="mb-2">
+            <input type="number" id="ventaCantidad" class="form-control" placeholder="Cantidad" required min="1" oninput="calcularResumenVenta()">
+        </div>
+        <div id="resumenVenta" class="mb-3">
+            </div>
+        <button type="submit" class="btn btn-primary w-100 text-white fw-bold">Procesar Venta</button>
+    </form>
+</div>
+
+            <div class="card p-4 mb-4 shadow-sm border-start border-warning border-4">
+                <h5 class="mb-3 text-warning"><i class="fas fa-folder-plus"></i> Nueva Categoría</h5>
+                <form id="formCategoria">
+                    <div class="mb-2">
+                        <input type="text" id="catNombre" class="form-control" placeholder="Nombre (Ej: Peluches)" required>
+                    </div>
+                    <div class="mb-2">
+                        <textarea id="catDescripcion" class="form-control" placeholder="Descripción breve"></textarea>
+                    </div>
+                    <label class="small fw-bold">Prioridad de visualización:</label>
+                        <input type="number" id="catOrden" class="form-control" placeholder="Ej: 1 (Primero), 10 (Último)" value="1">
+                        <small class="text-muted">Los números menores aparecen primero en la lista.</small>
+                    <button type="submit" class="btn btn-warning w-100 text-white fw-bold">Crear Categoría</button>
+                </form>
+            </div>
+
+            <div class="card p-4 shadow-sm border-start border-secondary border-4">
+                <h5 class="mb-3 text-secondary"><i class="fas fa-user-shield"></i> Nuevo Admin</h5>
+                <form id="formNuevoAdmin">
+                    <div class="mb-2"><input type="text" id="adminNombre" class="form-control" placeholder="Nombre completo" required></div>
+                    <div class="mb-2"><input type="email" id="adminCorreo" class="form-control" placeholder="Correo" required></div>
+                    <div class="mb-2"><input type="password" id="adminClave" class="form-control" placeholder="Contraseña" required></div>
+                    <button type="submit" class="btn btn-dark w-100">Crear Admin</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+    <div class="d-flex justify-content-between align-items-center mb-3 bg-white p-3 shadow-sm" style="border-radius: 10px;">
+        <h5 class="mb-0">Inventario de Productos</h5>
+        <div class="input-group" style="width: 250px;">
+            <span class="input-group-text bg-light border-end-0"><i class="fas fa-search text-muted"></i></span>
+            <input type="text" id="inputBusqueda" class="form-control border-start-0 bg-light" placeholder="Buscar juguete..." onkeyup="filtrarProductos()">
+        </div>
+    </div>
+
+    <div class="row" id="contenedorTarjetas"></div>
+</div>
+    </div>
+</div>
+
+<script src="/js/funciones.js"></script>
+</body>
+</html>
